@@ -147,3 +147,28 @@ body.blurred {
 .hidden {
   display: none;
 }
+
+.positioning-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+}
+
+#mobile-gif {
+  position: absolute;
+  top: calc(50vh - 210px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#mobile-gif img {
+  width: 130px;
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+  border-radius: 6px;
+}

@@ -55,12 +55,12 @@ function hidePopupAndShowChill(clicked = false) {
     overlay.style.display = "none";
     pauseTypewriter = false;
 
-    if (isMobile) {
-      const gifWrapper = document.getElementById("mobile-gif");
-      const gif = document.getElementById("troll-img");
-      gif.src = "assets/troll.gif";
-      gifWrapper.style.display = "flex";
-    }
+    
+    const gifWrapper = document.getElementById("mobile-gif");
+    const gif = document.getElementById("troll-img");
+    gif.src = "assets/troll.gif";
+    gifWrapper.style.display = "flex";
+    
   }, 3000);
 }
 
