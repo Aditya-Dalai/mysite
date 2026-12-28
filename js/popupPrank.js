@@ -1,4 +1,6 @@
 let chillPopupShown = false;
+let chillTimerId = null;
+
 const hackedPopup = document.getElementById("popup-hacked");
 const chillPopup = document.getElementById("popup-chill");
 const overlay = document.getElementById("popup-overlay");
@@ -17,6 +19,28 @@ function revealGif() {
   if (!gifWrapper || !gif) return;
   gif.src = "assets/troll.gif";
   gifWrapper.style.display = "flex";
+}
+
+function finishChillPopup() {
+  if (chillPopup.style.display === "none") return;
+
+  clearTimeout(chillTimerId);
+  chillTimerId = null;
+
+  chillPopup.style.display = "none";
+  overlay.style.display = "none";
+  pauseTypewriter = false;
+
+  document.removeEventListener("click", handleChillOutsideTap);
+  document.removeEventListener("touchstart", handleChillOutsideTap);
+
+  revealGif();
+}
+
+function handleChillOutsideTap(event) {
+  // Ignore taps on the chill box itself so tapping the card doesn't dismiss it
+  if (chillPopup.contains(event.target)) return;
+  finishChillPopup();
 }
 
 function showPopup() {
@@ -42,11 +66,8 @@ function showPopup() {
     }
   }, 1000);
 
-  setTimeout(() => {
-    hidePopupAndShowChill();
-  }, 5000);
-
-  closeBtn.onclick = () => {
+  closeBtn.onclick = (event) => {
+    event.stopPropagation();
     hidePopupAndShowChill(true);
   };
 }
@@ -58,12 +79,15 @@ function hidePopupAndShowChill(clicked = false) {
   hackedPopup.style.display = "none";
   chillPopup.style.display = "block";
 
+  // Delay listener attachment slightly so the Close click doesn't immediately dismiss it
   setTimeout(() => {
-    chillPopup.style.display = "none";
-    overlay.style.display = "none";
-    pauseTypewriter = false;
-    revealGif();
-  }, 3000);
+    document.addEventListener("click", handleChillOutsideTap);
+    document.addEventListener("touchstart", handleChillOutsideTap, { passive: true });
+  }, 50);
+
+  chillTimerId = setTimeout(() => {
+    finishChillPopup();
+  }, 5000);
 }
 
 if (sessionStorage.getItem("popupShown")) {
