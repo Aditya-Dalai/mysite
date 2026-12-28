@@ -11,6 +11,14 @@ const hackedMessage = isMobile
   ? "Your Device Has Been Hacked<br><br>Immediate Action Is Required!"
   : "Your Computer Has Been Hacked<br><br>Immediate Action Is Required!";
 
+function revealGif() {
+  const gifWrapper = document.getElementById("mobile-gif");
+  const gif = document.getElementById("troll-img");
+  if (!gifWrapper || !gif) return;
+  gif.src = "assets/troll.gif";
+  gifWrapper.style.display = "flex";
+}
+
 function showPopup() {
   if (sessionStorage.getItem("popupShown")) return;
   sessionStorage.setItem("popupShown", "true");
@@ -54,14 +62,12 @@ function hidePopupAndShowChill(clicked = false) {
     chillPopup.style.display = "none";
     overlay.style.display = "none";
     pauseTypewriter = false;
-
-    
-    const gifWrapper = document.getElementById("mobile-gif");
-    const gif = document.getElementById("troll-img");
-    gif.src = "assets/troll.gif";
-    gifWrapper.style.display = "flex";
-    
+    revealGif();
   }, 3000);
 }
 
-setTimeout(showPopup, 7000);
+if (sessionStorage.getItem("popupShown")) {
+  revealGif();
+} else {
+  setTimeout(showPopup, 7000);
+}
